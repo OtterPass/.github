@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a defect in an OtterPass repository
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component / Version
+      description: Repo name, commit hash or release tag, and OS/device version
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear steps to reproduce (redact all real secrets or domains).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

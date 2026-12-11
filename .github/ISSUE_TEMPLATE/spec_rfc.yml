@@ -1,0 +1,24 @@
+name: Specification RFC
+description: Propose or amend a cryptographic, storage, or sync specification
+title: "[Spec RFC]: "
+labels: ["spec", "rfc"]
+body:
+  - type: input
+    id: spec_doc
+    attributes:
+      label: Target Spec Document
+      description: e.g. 01-cryptography.md, 02-architecture.md, sync/v1.md
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Motivation & Threat Model Impact
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Specification Change & Test Vectors
+    validations:
+      required: true
