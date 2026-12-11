@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="256" height="256" role="img" aria-label="Otter emblem">
+  <defs>
+    <clipPath id="otter-body-clip">
+      <circle cx="57" cy="54" r="7.5"/>
+      <circle cx="143" cy="54" r="7.5"/>
+      <path d="
+        M 100,36
+        C 129,36 148,50 149,73
+        C 150,83 148,91 146,96
+        C 157,106 164,121 160,139
+        C 155,161 131,175 100,175
+        C 69,175 45,161 40,139
+        C 36,121 43,106 54,96
+        C 52,91 50,83 51,73
+        C 52,50 71,36 100,36
+        Z
+      "/>
+    </clipPath>
+  </defs>
+
+  <!-- Circular slate seal with subtle border for both light and dark GitHub modes -->
+  <circle cx="100" cy="100" r="92" fill="#1D2B38" stroke="#34485A" stroke-width="2"/>
+
+  <!-- White Otter silhouette -->
+  <g fill="#F6F4EF">
+    <circle cx="57" cy="54" r="7.5"/>
+    <circle cx="143" cy="54" r="7.5"/>
+    <path d="
+      M 100,36
+      C 129,36 148,50 149,73
+      C 150,83 148,91 146,96
+      C 157,106 164,121 160,139
+      C 155,161 131,175 100,175
+      C 69,175 45,161 40,139
+      C 36,121 43,106 54,96
+      C 52,91 50,83 51,73
+      C 52,50 71,36 100,36
+      Z
+    "/>
+  </g>
+
+  <!-- Facial features -->
+  <g fill="#1D2B38">
+    <circle cx="78.5" cy="71.5" r="5.3"/>
+    <circle cx="121.5" cy="71.5" r="5.3"/>
+    <path d="M 91,77.5 Q 100,74 109,77.5 Q 110.5,83.5 100,87 Q 89.5,83.5 91,77.5 Z"/>
+  </g>
+
+  <!-- Soft otter smile -->
+  <path
+    d="M 100,86 L 100,90.5 M 87.5,90.5 Q 93.8,96.5 100,90.5 Q 106.2,96.5 112.5,90.5"
+    fill="none"
+    stroke="#1D2B38"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Hugging paws cleanly separated to show crisp tucked forearm geometry -->
+  <g clip-path="url(#otter-body-clip)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top hugging arm curving smoothly across chest -->
+    <path d="M 35,105 C 58,121 86,123 114,114" stroke="#1D2B38" stroke-width="5.2"/>
+    <!-- Lower hugging arm cradling smoothly underneath with clear white separation -->
+    <path d="M 165,107 C 143,131 112,139 81,132" stroke="#1D2B38" stroke-width="5.2"/>
+  </g>
+
+  <!-- Single-contour keyhole centered beneath the cradling paws -->
+  <path
+    fill="#1D2B38"
+    d="
+      M 96.0,151.5
+      A 6.0,6.0 0 1,1 104.0,151.5
+      L 106.0,164.8
+      Q 106.2,166.2 104.7,166.2
+      L 95.3,166.2
+      Q 93.8,166.2 94.0,164.8
+      Z
+    "
+  />
+</svg>

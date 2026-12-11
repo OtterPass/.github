@@ -1,26 +1,43 @@
-# OtterPass
+<div align="center">
+  <img src="https://github.com/OtterPass/.github/blob/main/assets/otter-emblem.svg?raw=true" width="116" height="116" alt="Otter" />
+  <h1>Otter</h1>
+  <p><strong>Local-first, zero-knowledge password manager built for individuals.</strong></p>
+</div>
 
-**Local-first, individual-focused, zero-knowledge password manager.**
+---
 
-OtterPass is built around a shared **Rust** security engine (`otter-core`), native clients for **Android** and **Desktop**, and an **optional zero-knowledge sync backend** (`otter-sync`). Your vault is always usable offline with zero account required; optional sync layers end-to-end encrypted multi-device sync on top without trusting the server.
+### Why Otter
 
-## Repositories
+Most password managers force a trade-off between **polished responsiveness** and **open, user-owned software**.
 
-| Repository | Purpose | Stack |
+Otter is engineered from the ground up to combine **1Password-grade speed and dual-secret cryptography** with **Bitwarden-grade open independence**: free, offline-first, Apache-2.0 licensed, and strictly designed for one person managing their own secrets — with zero subscriptions, zero tracking, and zero enterprise bloat.
+
+---
+
+### Security Architecture
+
+- **Two-Secret Key Derivation (`2SKD`):** Vault keys are derived by combining a memorized Master Password (`PBKDF2-HMAC-SHA256`) with a client-generated `128-bit` Secret Key (`HKDF-SHA256`). Because remote sync blobs and external backups never carry an unwrapped Secret Key, unlocks stay fast and low-memory on every platform without exposing synced vaults to offline password brute-forcing.
+- **Hardware-Sealed Device Keys:** Local `128-bit` Secret Key material is sealed inside OS hardware security (**Android Keystore**, **macOS Keychain**, **Windows DPAPI**, or **Linux Secret Service / TPM**) rather than stored in plaintext beside the encrypted vault database.
+- **Authenticated Envelope Encryption:** Every keyslot, canary check, and vault item record is encrypted with random `256-bit` vault keys under `AES-256-GCM` with domain-separated Associated Data (`AAD`).
+- **Shared Rust Core & Memory Hygiene:** Cryptography, keyslots, storage, and sync reconciliation live in a single Rust core compiled cleanly for native clients, using deterministic memory wiping (`zeroize`) rather than garbage-collected heap copies.
+- **Offline-First, Blind Sync Optional:** Every vault operation works completely offline with no account required. Optional multi-device sync runs strictly over end-to-end encrypted envelopes so the server never learns passwords, Secret Keys, or vault metadata.
+
+---
+
+### Architecture Overview
+
+| Layer | Responsibility | Status |
 |---|---|---|
-| [`specs`](https://github.com/OtterPass/specs) | Authoritative product manifesto, 2SKD cryptography RFC, test vectors, wire schemas, and White Otter brand assets | Markdown / JSON / SVG |
-| [`otter-core`](https://github.com/OtterPass/otter-core) | Zero-knowledge crypto, 2SKD keyslots, encrypted storage, TOTP, generators, importers, sync state, and UniFFI bindings | Rust (`Cargo` workspace) |
-| [`otter-android`](https://github.com/OtterPass/otter-android) | Native Android Jetpack Compose client, Autofill Service, Biometrics + Keystore sealing, Emergency Kit | Kotlin / Jetpack Compose |
-| [`otter-desktop`](https://github.com/OtterPass/otter-desktop) | Native desktop client with OS keychain/TPM integration and browser bridge | Native UI + Rust |
-| [`otter-sync`](https://github.com/OtterPass/otter-sync) | Optional blind zero-knowledge sync service (never sees master passwords, secret keys, or vault plaintext) | Rust |
+| **Specifications** | Cryptography RFC, cross-platform JSON test vectors, wire schemas, brand assets | Active foundation *(private)* |
+| **Core Engine** | Shared Rust workspace (`crypto`, `vault`, `storage`, `sync`, UniFFI bindings) | Active foundation *(private)* |
+| **Android** | Native Kotlin + Jetpack Compose client, Autofill, Biometrics, Android Keystore | Active foundation *(private)* |
+| **Desktop** | Native desktop client, OS keychain integration, browser bridge | Planned *(private)* |
+| **Sync** | Optional blind zero-knowledge sync backend | Planned *(private)* |
 
-## Security Architecture at a Glance
+---
 
-- **2-Secret Key Derivation (2SKD):** Inspired by 1Password’s dual-secret model, combining a user **Master Password** (via hardware-accelerated `PBKDF2-HMAC-SHA256`) with a client-generated **128-bit Secret Key** (`HKDF-SHA256`) that never leaves user devices or Emergency Kits.
-- **Instant, low-memory unlocks:** Fast native SHA-256 verification across mobile, desktop, and constrained autofill contexts without sacrificing offline resistance for synced or backed-up vaults.
-- **Hardware-sealed local Secret Key:** Stored inside Android Keystore / OS Keychain rather than plaintext alongside the encrypted SQLite database.
-- **Deterministic memory zeroization:** Secret material lives inside Rust types protected with `zeroize` and wiped immediately on drop or lock.
+### Security & License
 
-## License
-
-Apache License 2.0 — see individual repositories for `LICENSE`.
+- **License:** [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- **Vulnerability Disclosure:** See [`SECURITY.md`](https://github.com/OtterPass/.github/blob/main/SECURITY.md)
+- **Engineering Standards:** See [`CONTRIBUTING.md`](https://github.com/OtterPass/.github/blob/main/CONTRIBUTING.md)

@@ -7,7 +7,7 @@ body:
     id: spec_doc
     attributes:
       label: Target Spec Document
-      description: e.g. 01-cryptography.md, 02-architecture.md, sync/v1.md
+      description: e.g. 01-cryptography.md, 02-architecture.md, sync-protocol.md
     validations:
       required: true
   - type: textarea
